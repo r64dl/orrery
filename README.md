@@ -30,33 +30,122 @@
 
 <img src="art/line.svg" width="100%" alt="">
 
-## Also inside
-
-| | |
-| --- | --- |
-| **Voice** | Hold a key, talk, and hear the answer. It’s heard and spoken on your own computer. |
-| **My day** | What’s due, who you’re seeing, and what needs you. |
-| **Routines** | Agents that start by themselves at the time you choose. |
-| **Token usage** | What your agents used, with a daily limit you set. |
-| **Roblox Studio** | Agents can read your open game, change its scripts and playtest it. They ask before they change anything. |
-| **Time travel** | Watch your star map grow from the first note to today. |
-| **Skills** | 147 Roblox game making skills built in. |
-| **GitHub** | Keep a private copy of your notes, with every older version. |
-| **Obsidian vaults** | Open them as they are. |
+<p align="center"><a href="#install">Install</a> · <a href="#first-five-minutes">First five minutes</a> · <a href="#everything-inside">Everything inside</a> · <a href="#on-your-phone">Phone</a> · <a href="#your-own-discord-bot">Discord bot</a> · <a href="#roblox-studio">Roblox Studio</a> · <a href="#safety-and-privacy">Safety</a> · <a href="#what-has-been-tested">What’s tested</a></p>
 
 ## Install
 
-**Mac.** Unzip it and drag **Orrery** into Applications. The first time, your Mac says it can’t check the app. Press **Done**, open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**.
+**Mac, with an Apple chip.** Unzip [Orrery-Mac.zip](https://github.com/r64dl/orrery/releases/latest/download/Orrery-Mac.zip) and drag **Orrery** into Applications. The first time, your Mac says it can’t check the app. Press **Done**, open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**.
 
-**Windows.** Unzip it and open **Orrery.exe** in the folder. If a blue box appears, press **More info**, then **Run anyway**.
+**Windows, 64-bit.** Unzip [Orrery-Windows.zip](https://github.com/r64dl/orrery/releases/latest/download/Orrery-Windows.zip) and open **Orrery.exe** in the folder. If a blue box appears, press **More info**, then **Run anyway**.
 
-These warnings appear because Orrery isn’t signed with a paid Apple or Microsoft certificate yet. Each release lists a SHA-256 fingerprint for its files, so you can check that your download is the real one.
+These warnings appear because Orrery isn’t signed with a paid Apple or Microsoft certificate yet. Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerprint for its files. To check yours, run `shasum -a 256 Orrery-Mac.zip` on a Mac, or `Get-FileHash Orrery-Windows.zip` in PowerShell on Windows.
 
-## Good to know
+## First five minutes
 
-- Notes work without any account. For agents you need your own Claude or Codex account or key. Orrery downloads their own program and never sees your password.
-- What you ask, and the notes an agent reads, go to Anthropic or OpenAI. Orrery has no servers of its own.
-- An approved command runs with your own permissions, so read it first.
-- This is an early version. It has been tested far more on Linux than on Mac and Windows. Tell us what breaks in [Issues](https://github.com/r64dl/orrery/issues).
+1. **Start a new vault**, or open a folder you have. Obsidian vaults open as they are. A new vault comes with 147 Roblox game making skills as linked notes.
+2. **Connect an AI, if you want agents.** Press **Connect Claude or Codex** on the home screen. Orrery downloads their own program and opens their sign-in page in your browser. Notes work without any account.
+3. **Give an agent a job.** Type it on the home screen, such as *“Turn my ideas folder into a plan”*.
+4. **Answer when it asks.** You see each change before it happens. Allow it, say no, or tell it what to do instead.
+5. **Open the star map** to see how your notes connect.
+
+| Shortcut | Mac | Windows |
+| --- | --- | --- |
+| Search and commands | <kbd>⌘ K</kbd> | <kbd>Ctrl K</kbd> |
+| New note | <kbd>⌥ N</kbd> | <kbd>Alt N</kbd> |
+| Star map | <kbd>⌘ G</kbd> | <kbd>Ctrl G</kbd> |
+| Show or hide agents | <kbd>⌘ J</kbd> | <kbd>Ctrl J</kbd> |
+| Switch reading and editing | <kbd>⌘ E</kbd> | <kbd>Ctrl E</kbd> |
+| Talk | hold <kbd>⌥</kbd> | hold <kbd>Ctrl</kbd> |
+
+## Everything inside
+
+**Notes**
+- Links with `[[`, tags, tables, tasks, callouts and code that look finished while you type.
+- Renaming a note fixes the links to it. Deleted notes go to a `.trash` folder in the vault.
+- Drop in files or a link, or paste a picture into a message.
+
+**Star map**
+- Every note is a star, coloured by what it’s about. Press a subject to light it up.
+- **Time travel** plays your map from the first note to today. Drag the slider to stop on any day.
+
+<p align="center"><img src="art/travel.webp" width="92%" alt="Time travel on the star map, with a play button, a date and a slider"></p>
+
+**Agents**
+- Run several at once with Claude, Codex or both, and add to a job while it runs.
+- Three ways to work: **Ask first**, **Edit freely** (it still asks before running commands) and **Plan only**.
+- **Team** splits a big job between helpers.
+- **Routines** start by themselves at the time you choose, while Orrery is open.
+- **My day** tells you what’s due, who you’re seeing and what needs you.
+- Agents can save useful things they learn as notes, in a Discoveries folder. You can switch that off for each agent.
+
+**Token usage**
+- See what your agents used by day, model and agent.
+- The token saver uses lighter models for small jobs, and a daily limit pauses new work.
+
+<p align="center"><img src="art/usage.webp" width="92%" alt="Token usage as flowing lines, orange for Claude and blue for Codex"></p>
+
+**Voice**
+- Hold a key, talk and let go. An agent starts on it and reads the answer out.
+- Ten voices run on your own computer, after a first download of about 660 MB. You can also use ElevenLabs voices with your own key. Their free plan leaves out most library voices.
+
+**The rest**
+- **GitHub:** keep a private copy of your vault with every older version.
+- **Discord status:** show Orrery on your profile. It says how many agents are working, never what’s in your notes.
+- **Music:** soft background tracks, which you can change or turn off.
+
+## On your phone
+
+Read your notes, talk to your agents and answer their questions from your phone, while your computer is awake with Orrery open. Press your vault’s name at the bottom left, then **Use on your phone**.
+
+**At home.** Press **Turn on** and scan the square with your phone’s camera. Both need to be on the same Wi-Fi. This isn’t encrypted beyond your Wi-Fi’s own protection, so only use it on Wi-Fi you trust.
+
+**Anywhere.**
+1. Open the **Anywhere** tab, type your email and press **Turn on**. Orrery gets Cloudflare’s own program, which gives your computer a private web address.
+2. Scan the square, type the same email, and enter the PIN that Cloudflare sends you.
+3. Press **Connect this phone**.
+
+Only that email gets in, and a phone also needs a code from your computer that works once. The address changes when your computer restarts, and Cloudflare’s free addresses aren’t promised to always be up. What you open passes through Cloudflare.
+
+## Your own Discord bot
+
+Orrery can run a small bot that sends you, and nobody else, the new phone link each time it changes. It’s online while Orrery is open.
+
+1. Open [your Discord apps](https://discord.com/developers/applications) and make one called whatever you like.
+2. Press **Bot**, then **Reset Token**, and copy it.
+3. In Orrery, press <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd>, choose **Set up your Discord bot**, and paste the token.
+4. Press **Add it to your server**, so that it’s allowed to message you.
+
+Message it **link** or **status** any time. The token stays on your computer. Treat it like a password.
+
+## Roblox Studio
+
+Agents can look around the game you have open, change its scripts and playtest it.
+
+1. In Roblox Studio, open your game, then open **Assistant**.
+2. Press **…**, choose **Manage MCP Servers**, and turn on **Enable Studio as MCP server**.
+3. In Orrery, press your vault’s name, then **Link Roblox Studio**.
+
+Then ask an agent *“What’s in my game, and what would you fix first?”* Agents look without asking, and ask before they change, run or playtest anything. Orrery can’t undo changes inside Studio, so save a copy of your game first. With Codex, start a new thread after you link Studio.
+
+## Safety and privacy
+
+- **Your files stay yours.** Notes are Markdown files in a folder you choose. Orrery has no servers of its own.
+- **What leaves your computer.** What you ask, and the notes an agent reads, go to Anthropic if you use Claude or OpenAI if you use Codex. GitHub, Discord, Cloudflare and ElevenLabs are only used if you switch them on.
+- **No mode runs commands without asking.** “Always allow” covers one exact command in one thread. Codex is a little different: it can run simple commands that only read, such as listing files, without asking, and those can read files outside your vault.
+- **Undo has limits.** It covers files in your vault, apart from hidden files, key files such as `.env`, and files over 2 MB. It can’t reverse what a command did elsewhere.
+- **An approved command runs with your own permissions.** It isn’t in a sandbox, so read it first.
+
+## What has been tested
+
+This is an early version, so here is where it stands.
+
+| | |
+| --- | --- |
+| **Tested on Linux, with the real Claude and Codex programs and scripted answers** | Notes, star map, approvals, undo, teams, routines and token usage |
+| **Tested with stand-ins only** | Cloudflare, the Discord bot and status, Roblox Studio, GitHub sign-in and ElevenLabs |
+| **Little or no testing yet** | Real Macs, Windows PCs and phones |
+| **Not in this version** | Talking out loud from a phone, Obsidian plugins, and Macs with Intel chips |
+
+If something breaks, tell us in [Issues](https://github.com/r64dl/orrery/issues). Say which computer you have and what you pressed, and leave out anything private.
 
 <p align="center"><sub>Made by 64. Not made or endorsed by Anthropic, OpenAI, Obsidian or Roblox. The source code isn’t public. The terms are in the Paperwork folder of each download.</sub></p>
