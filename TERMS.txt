@@ -1,0 +1,60 @@
+ORRERY TERMS AND CONDITIONS
+
+Publisher: 64
+
+These terms go with the Orrery End User Licence Agreement (LICENSE.txt). Please
+read them before using Orrery.
+
+1. WHAT ORRERY IS
+Orrery is a tool for taking notes and for running AI agents on those notes. The
+agents are provided by third parties (such as Anthropic's Claude) and use your
+own sign-in or API key. 64 does not provide the AI models and is not responsible
+for what they output.
+
+2. YOU ARE IN CONTROL
+Agents can read your notes, write notes, and, when you allow it, run commands on
+your computer. You decide what to approve. You are responsible for reviewing what
+an agent proposes before you allow it, and for the results of anything you allow.
+Keep your own backups of anything important.
+
+3. NO PROFESSIONAL ADVICE
+Anything Orrery or its agents produce is for your own use and is not professional
+advice (legal, financial, medical or otherwise). Check anything important
+yourself before you rely on it.
+
+4. NO WARRANTY
+To the fullest extent allowed by law, Orrery is provided "as is" and "as
+available", with no warranties of any kind, whether express or implied,
+including any implied warranties of merchantability, fitness for a particular
+purpose, accuracy, or non-infringement. We do not promise that Orrery will be
+uninterrupted, error-free, secure, or that it will meet your needs or never lose
+data.
+
+5. LIMIT OF LIABILITY
+To the fullest extent allowed by law:
+ (a) 64 will not be liable for any indirect, incidental,
+     special, consequential or punitive damages, or for any loss of data,
+     profits, revenue, goodwill or business, arising out of or connected with
+     your use of, or inability to use, Orrery, even if advised such loss was
+     possible; and
+ (b) our total liability for all claims connected with Orrery will not exceed the
+     amount you paid for it (which may be nothing).
+
+6. THINGS THE LAW DOES NOT LET US EXCLUDE
+Some places do not allow some of the exclusions or limits above. Where that is
+so, those exclusions or limits apply only as far as the law allows, and nothing
+in these terms removes any rights you have that cannot be removed by agreement.
+
+7. YOUR RESPONSIBILITIES
+You agree to use Orrery only for lawful purposes, to keep your accounts and keys
+secure, and not to use Orrery in any way that breaks the terms of the AI services
+it connects to.
+
+8. CHANGES
+We may update Orrery and these terms for future versions. The terms that came
+with the version you have apply to that version.
+
+9. CONTACT
+Questions about these terms go to the publisher, 64.
+
+Copyright (c) 2026 64. All rights reserved.

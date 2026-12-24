@@ -1,0 +1,52 @@
+ORRERY END USER LICENCE AGREEMENT
+
+Publisher: 64
+Software: Orrery ("the Software")
+Version: 1.0
+
+This is a legal agreement between you and 64 ("we", "us"). By installing,
+copying or using the Software you agree to it. If you do not agree, do not use
+the Software.
+
+1. LICENCE
+We give you a personal, non-exclusive, non-transferable licence to install and
+use the Software on computers you own or control, for your own use. This licence
+does not sell or give you the Software itself; we and our licensors keep all
+ownership of it.
+
+2. WHAT YOU MAY NOT DO
+Except where the law says we cannot stop you, you may not:
+ (a) sell, rent, lend, sublicense, publish or otherwise distribute the Software;
+ (b) copy the Software except for one backup;
+ (c) reverse engineer, decompile, disassemble, unpack or try to recover its
+     source code, or defeat or remove any protection or licensing in it;
+ (d) change, adapt or make other works based on the Software;
+ (e) remove or hide any notice of ownership, copyright or this licence; or
+ (f) use the Software to break any law.
+
+3. YOUR NOTES AND ACCOUNTS
+The Software runs on your computer and works on files you choose. Your notes
+stay yours. You are responsible for your own accounts, keys and backups, and for
+anything the Software's agents do when you allow them to act.
+
+4. OTHER COMPONENTS
+The Software includes open-source components and music that are covered by their
+own licences, listed in NOTICE.txt. Those licences govern those components and
+nothing in this agreement limits your rights under them.
+
+5. NO WARRANTY
+The Software is provided "as is", without warranty of any kind, to the fullest
+extent the law allows. See TERMS.txt.
+
+6. LIMIT OF LIABILITY
+Our liability is limited as set out in TERMS.txt.
+
+7. ENDING
+This licence ends automatically if you break it. When it ends you must stop
+using the Software and delete your copies.
+
+8. GENERAL
+If any part of this agreement cannot be enforced, the rest still applies. This
+is the whole agreement about the Software between you and us.
+
+Copyright (c) 2026 64. All rights reserved.
