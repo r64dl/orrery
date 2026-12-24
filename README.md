@@ -9,6 +9,10 @@
 
 <img src="art/line.svg" width="100%" alt="">
 
+<h2 align="center">Watch the trailer</h2>
+<p align="center"><a href="https://github.com/r64dl/orrery/blob/main/art/Orrery-trailer.mp4"><img src="art/trailer.webp" width="92%" alt="Play the Orrery trailer, 48 seconds with sound"></a></p>
+<p align="center"><sub>48 seconds, with sound. Voices made with <a href="https://elevenlabs.io">elevenlabs.io</a>.</sub></p>
+
 <h2 align="center">Tell an agent what to do, or pick up a note</h2>
 <p align="center"><img src="art/home.webp" width="92%" alt="Orrery’s home screen: a black hole, a greeting and a box for giving an agent a job"></p>
 
