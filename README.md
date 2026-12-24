@@ -80,11 +80,12 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 
 **Agents**
 - Run several at once with Claude, Codex or both, and add to a job while it runs.
-- Four ways to work: **Ask first**, **Edit freely** (it still asks before running commands), **Run freely** (it runs commands too, and asks only before ones that look risky) and **Plan only**. Commands that only look around inside your vault never ask.
+- Five ways to work: **Ask first**, **Edit freely** (it still asks before running commands), **Ask if risky** (it does the rest by itself), **Run freely** (it never asks) and **Plan only**. Commands that only look around inside your vault never ask.
 - Add more than one **Claude account** and pick one for each job. Jobs on different accounts can run at the same time.
 - **Team** splits a big job between helpers.
 - **Routines** start by themselves at the time you choose, while Orrery is open.
 - **My day** tells you what’s due, who you’re seeing and what needs you.
+- **Videos, pictures and sound** that an agent makes in your vault play right in the chat. Press the paperclip to send it your own, up to 1 GB each.
 - Agents can save useful things they learn as notes, in a Discoveries folder. You can switch that off for each agent.
 
 **Token usage**
@@ -104,7 +105,7 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 
 ## On your phone
 
-Read your notes, talk to your agents and answer their questions from your phone, while your computer is awake with Orrery open. Press your vault’s name at the bottom left, then **Use on your phone**.
+Read your notes, talk to your agents and answer their questions from your phone, while your computer is awake with Orrery open. Send photos and videos from your phone, and watch or save the renders your agents make. Press your vault’s name at the bottom left, then **Use on your phone**.
 
 **At home.** Press **Turn on** and scan the square with your phone’s camera. Both need to be on the same Wi-Fi. This isn’t encrypted beyond your Wi-Fi’s own protection, so only use it on Wi-Fi you trust.
 
@@ -142,7 +143,7 @@ Then ask an agent *“What’s in my game, and what would you fix first?”* Age
 
 - **Your files stay yours.** Notes are Markdown files in a folder you choose. Orrery has no servers of its own.
 - **What leaves your computer.** What you ask, and the notes an agent reads, go to Anthropic if you use Claude or OpenAI if you use Codex. GitHub, Discord, Cloudflare and ElevenLabs are only used if you switch them on. Orrery also looks on this page for updates a few times a day, which you can turn off.
-- **You decide how much it asks.** Commands that only look around inside your vault never ask. “Always allow” covers one kind of command in one thread, such as “npm test”. **Run freely** is the one mode that runs commands without asking, and it’s off until you switch it on. It still asks before commands that look like they delete, publish or change settings, but it can’t spot every risky one. Codex is a little different: it can run simple commands that only read, such as listing files, without asking, and those can read files outside your vault.
+- **You decide how much it asks.** Commands that only look around inside your vault never ask. “Always allow” covers one kind of command in one thread, such as “npm test”. **Ask if risky** works by itself and asks before things that look like they delete, publish, change settings or touch keys, but it can’t spot every one. **Run freely** never asks. An agent can then delete files anywhere on your computer with no warning. Both are off until you switch them on. Codex is a little different: it can run simple commands that only read, such as listing files, without asking, and those can read files outside your vault.
 - **Undo has limits.** It covers files in your vault, apart from hidden files, key files such as `.env`, and files over 2 MB. It can’t reverse what a command did elsewhere.
 - **An approved command runs with your own permissions.** It isn’t in a sandbox, so read it first.
 
