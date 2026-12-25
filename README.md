@@ -160,4 +160,4 @@ This is an early version, so here is where it stands.
 
 If something breaks, tell us in [Issues](https://github.com/r64dl/orrery/issues). Say which computer you have and what you pressed, and leave out anything private.
 
-<p align="center"><sub>Made by 64. Not made or endorsed by Anthropic, OpenAI, Obsidian or Roblox. The source code isn’t public. The terms are in the Paperwork folder of each download.</sub></p>
+<p align="center"><sub>Made by 64. Not made or endorsed by Anthropic (Claude), OpenAI (Codex) or Roblox. The source code isn’t public. The terms are in the Paperwork folder of each download.</sub></p>
