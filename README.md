@@ -28,6 +28,10 @@
 <p align="center">Several agents at once, with their helpers around them.</p>
 <p align="center"><img src="art/agents.webp" width="92%" alt="Mission control: agents as glowing dots with their helpers around them"></p>
 
+<h2 align="center">Claude and Codex, in one chat</h2>
+<p align="center">They plan together, split the work and check each other.</p>
+<p align="center"><img src="art/group.webp" width="92%" alt="Group chat: Claude and Codex talking, with a shared checklist and a picture of the game they made"></p>
+
 <h2 align="center">Take it with you</h2>
 <p align="center">Open Orrery on your phone at home, or from anywhere, while your computer is awake.</p>
 <p align="center"><img src="art/phone.webp" width="92%" alt="Orrery on a phone: home, star map, and an agent asking a question"></p>
@@ -50,7 +54,7 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 
 ## First five minutes
 
-1. **Start a new vault**, or open a folder you have. Obsidian vaults open as they are. A new vault comes with 147 Roblox game making skills as linked notes.
+1. **Start a new vault**, or open a folder you have. Obsidian vaults open as they are. A new vault comes with 286 Roblox game making skills, for every type of game, as linked notes.
 2. **Connect an AI, if you want agents.** Press **Connect Claude or Codex** on the home screen. Orrery downloads their own program and opens their sign-in page in your browser. Notes work without any account.
 3. **Give an agent a job.** Type it on the home screen, such as *“Turn my ideas folder into a plan”*.
 4. **Answer when it asks.** You see each change before it happens. Allow it, say no, or tell it what to do instead.
@@ -80,6 +84,10 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 <p align="center"><img src="art/travel.webp" width="92%" alt="Time travel on the star map, with a play button, a date and a slider"></p>
 
 **Agents**
+- **Group chat** puts Claude and Codex in one conversation. They see every message, split the work, and share a checklist and pictures of what they made.
+- One agent can use **several vaults** at once.
+- Agents can **watch your videos** and hear what’s said in them.
+- Ask any agent how Orrery works, and it knows every part.
 - Run several at once with Claude, Codex or both, and add to a job while it runs.
 - Six ways to work: **Ask first**, **Edit freely** (it still asks before running commands), **Ask if risky** (it does the rest by itself), **Run freely** (it only stops if it has a question), **Never ask** (it doesn’t stop for anything) and **Plan only**. Commands that only look around inside your vault never ask.
 - Add more than one **Claude account** and pick one for each job. Jobs on different accounts can run at the same time.
@@ -99,7 +107,7 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 
 **Voice**
 - Press a key twice, or the microphone, and talk. It sends by itself when you stop, an agent starts on it, and the answer is read out.
-- Ten voices run on your own computer, after a first download of about 660 MB. You can also use ElevenLabs voices with your own key. Their free plan leaves out most library voices.
+- Thirteen voices run on your own computer, after a first download of about 660 MB. You can also use ElevenLabs voices with your own key. Their free plan leaves out most library voices.
 - In any other app, press <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd> on a Mac or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> on Windows. A small bar opens and listens, and you can keep talking to steer the job. It only listens while it’s open.
 - On a phone, press the microphone and talk. That works through **Anywhere**. On your home Wi-Fi, use the microphone on the phone’s keyboard.
 
@@ -145,7 +153,7 @@ Agents can look around the game you have open, change its scripts and playtest i
 2. Press **…**, choose **Manage MCP Servers**, and turn on **Enable Studio as MCP server**.
 3. In Orrery, press your vault’s name, then **Link Roblox Studio**.
 
-Then ask an agent *“What’s in my game, and what would you fix first?”* Agents look without asking, and ask before they change, run or playtest anything. Orrery can’t undo changes inside Studio, so save a copy of your game first. With Codex, start a new thread after you link Studio.
+Then ask an agent *“What’s in my game, and what would you fix first?”* Agents look without asking, and ask before they change, run or playtest anything. Before a script changes, Orrery saves a copy of it in your vault, and **Put it back** undoes the change. It can’t undo other changes inside Studio, such as moved parts, so save a copy of your game first. With Codex, start a new thread after you link Studio.
 
 ## Safety and privacy
 
