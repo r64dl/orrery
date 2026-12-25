@@ -63,7 +63,8 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 | Star map | <kbd>⌘ G</kbd> | <kbd>Ctrl G</kbd> |
 | Show or hide agents | <kbd>⌘ J</kbd> | <kbd>Ctrl J</kbd> |
 | Switch reading and editing | <kbd>⌘ E</kbd> | <kbd>Ctrl E</kbd> |
-| Talk | hold <kbd>⌥</kbd> | hold <kbd>Ctrl</kbd> |
+| Talk | <kbd>⌥</kbd> twice | <kbd>Ctrl</kbd> twice |
+| Talk from any app | <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> |
 
 ## Everything inside
 
@@ -80,12 +81,14 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 
 **Agents**
 - Run several at once with Claude, Codex or both, and add to a job while it runs.
-- Five ways to work: **Ask first**, **Edit freely** (it still asks before running commands), **Ask if risky** (it does the rest by itself), **Run freely** (it never asks) and **Plan only**. Commands that only look around inside your vault never ask.
+- Six ways to work: **Ask first**, **Edit freely** (it still asks before running commands), **Ask if risky** (it does the rest by itself), **Run freely** (it only stops if it has a question), **Never ask** (it doesn’t stop for anything) and **Plan only**. Commands that only look around inside your vault never ask.
 - Add more than one **Claude account** and pick one for each job. Jobs on different accounts can run at the same time.
 - **Team** splits a big job between helpers.
 - **Routines** start by themselves at the time you choose, while Orrery is open.
 - **My day** tells you what’s due, who you’re seeing and what needs you.
 - **Videos, pictures and sound** that an agent makes in your vault play right in the chat. Press the paperclip to send it your own, up to 1 GB each.
+- Copy a screenshot and paste it straight into a message.
+- **Daily recap** shows what your agents finished and changed today.
 - Agents can save useful things they learn as notes, in a Discoveries folder. You can switch that off for each agent.
 
 **Token usage**
@@ -95,10 +98,15 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 <p align="center"><img src="art/usage.webp" width="92%" alt="Token usage as flowing lines, orange for Claude and blue for Codex"></p>
 
 **Voice**
-- Hold a key, talk and let go. An agent starts on it and reads the answer out.
+- Press a key twice, or the microphone, and talk. It sends by itself when you stop, an agent starts on it, and the answer is read out.
 - Ten voices run on your own computer, after a first download of about 660 MB. You can also use ElevenLabs voices with your own key. Their free plan leaves out most library voices.
+- In any other app, press <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd> on a Mac or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> on Windows. A small bar opens and listens, and you can keep talking to steer the job. It only listens while it’s open.
+- On a phone, press the microphone and talk. That works through **Anywhere**. On your home Wi-Fi, use the microphone on the phone’s keyboard.
 
 **The rest**
+- **Show me around** is a guide to every part of the app. It opens in your first vault.
+- **Quick note:** press <kbd>⌥ ⇧ Space</kbd> or <kbd>Alt Shift Space</kbd> in any app, and what you type lands in today’s note.
+- **Report a bug or suggest something** from the menu under your vault’s name.
 - **GitHub:** keep a private copy of your vault with every older version.
 - **Discord status:** show Orrery on your profile. It says how many agents are working, never what’s in your notes.
 - **Music:** soft background tracks, which you can change or turn off.
@@ -127,7 +135,7 @@ Orrery can run a small bot that sends you, and nobody else, the new phone link e
 3. In Orrery, press <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd>, choose **Set up your Discord bot**, and paste the token.
 4. Press **Add it to your server**, so that it’s allowed to message you.
 
-Message it **link** or **status** any time. The token stays on your computer. Treat it like a password.
+It can also tell you when an agent finishes or needs you, and send a recap in the evening. You can turn either off. Message it **link** or **status** any time. The token stays on your computer. Treat it like a password.
 
 ## Roblox Studio
 
@@ -142,8 +150,8 @@ Then ask an agent *“What’s in my game, and what would you fix first?”* Age
 ## Safety and privacy
 
 - **Your files stay yours.** Notes are Markdown files in a folder you choose. Orrery has no servers of its own.
-- **What leaves your computer.** What you ask, and the notes an agent reads, go to Anthropic if you use Claude or OpenAI if you use Codex. GitHub, Discord, Cloudflare and ElevenLabs are only used if you switch them on. Orrery also looks on this page for updates a few times a day, which you can turn off.
-- **You decide how much it asks.** Commands that only look around inside your vault never ask. “Always allow” covers one kind of command in one thread, such as “npm test”. **Ask if risky** works by itself and asks before things that look like they delete, publish, change settings or touch keys, but it can’t spot every one. **Run freely** never asks. An agent can then delete files anywhere on your computer with no warning. Both are off until you switch them on. Codex is a little different: it can run simple commands that only read, such as listing files, without asking, and those can read files outside your vault.
+- **What leaves your computer.** What you ask, and the notes an agent reads, go to Anthropic if you use Claude or OpenAI if you use Codex. GitHub, Discord, Cloudflare and ElevenLabs are only used if you switch them on. A report you write goes to our private Discord channel, and the form shows what is sent. Orrery also looks on this page for updates a few times a day, which you can turn off.
+- **You decide how much it asks.** Commands that only look around inside your vault never ask. “Always allow” covers one kind of command in one thread, such as “npm test”. **Ask if risky** works by itself and asks before things that look like they delete, publish, change settings or touch keys, but it can’t spot every one. **Run freely** does everything without asking, and only stops if it has a question for you. **Never ask** doesn’t stop for that either. In both, an agent can delete files anywhere on your computer with no warning, so you use them at your own risk. All three are off until you switch them on. Codex is a little different: it can run simple commands that only read, such as listing files, without asking, and those can read files outside your vault.
 - **Undo has limits.** It covers files in your vault, apart from hidden files, key files such as `.env`, and files over 2 MB. It can’t reverse what a command did elsewhere.
 - **An approved command runs with your own permissions.** It isn’t in a sandbox, so read it first.
 
@@ -156,7 +164,7 @@ This is an early version, so here is where it stands.
 | **Tested on Linux, with the real Claude and Codex programs and scripted answers** | Notes, star map, approvals, undo, teams, routines, token usage, two accounts at once and updates |
 | **Tested with stand-ins only** | Cloudflare, the Discord bot and status, Tailscale, Roblox Studio, GitHub sign-in and ElevenLabs |
 | **Little or no testing yet** | Real Macs, Windows PCs and phones |
-| **Not in this version** | Talking out loud from a phone, Obsidian plugins, and Macs with Intel chips |
+| **Not in this version** | Obsidian plugins, and Macs with Intel chips |
 
 If something breaks, tell us in [Issues](https://github.com/r64dl/orrery/issues). Say which computer you have and what you pressed, and leave out anything private.
 
