@@ -1,8 +1,8 @@
 <p align="center"><img src="art/banner.svg" width="100%" alt="Orrery. Your notes as a night sky, with AI agents in orbit."></p>
 
 <p align="center">
-  <a href="https://github.com/r64dl/orrery/releases/latest/download/Orrery-Mac.zip"><img src="art/mac.svg" width="340" alt="Download for Mac, Apple chips"></a>
-  <a href="https://github.com/r64dl/orrery/releases/latest/download/Orrery-Windows.zip"><img src="art/windows.svg" width="340" alt="Download for Windows, 64-bit"></a>
+  <a href="https://github.com/r64dl/orrery/releases/latest/download/Orrery-Mac.dmg"><img src="art/mac.svg" width="340" alt="Download for Mac, Apple chips"></a>
+  <a href="https://github.com/r64dl/orrery/releases/latest/download/Orrery-Setup.exe"><img src="art/windows.svg" width="340" alt="Download for Windows, 64-bit"></a>
 </p>
 
 <p align="center">Orrery is a notes app where every note is a star, and AI agents help you write, organise and build.<br>Your notes stay plain Markdown files on your own computer.</p>
@@ -38,15 +38,15 @@
 
 ## Install
 
-**Mac, with an Apple chip.** Unzip [Orrery-Mac.zip](https://github.com/r64dl/orrery/releases/latest/download/Orrery-Mac.zip) and drag **Orrery** into Applications. The first time, your Mac says it can’t check the app. Press **Done**, open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**.
+**Mac, with an Apple chip.** Open [Orrery-Mac.dmg](https://github.com/r64dl/orrery/releases/latest/download/Orrery-Mac.dmg) and drag **Orrery** onto Applications, then open it from there. The first time, your Mac says it can’t check the app. Press **Done**, open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**.
 
-**Windows, 64-bit.** Unzip [Orrery-Windows.zip](https://github.com/r64dl/orrery/releases/latest/download/Orrery-Windows.zip) and open **Orrery.exe** in the folder. If a blue box appears, press **More info**, then **Run anyway**.
+**Windows, 64-bit.** Open [Orrery-Setup.exe](https://github.com/r64dl/orrery/releases/latest/download/Orrery-Setup.exe) and press **Install**. If a blue box appears first, press **More info**, then **Run anyway**.
 
 These warnings appear because Orrery isn’t signed with a paid Apple or Microsoft certificate yet.
 
 From version 1.1, Orrery **updates itself**. A new version arrives in the background, is checked for Orrery’s own signature, and opens the next time you start the app.
 
-Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerprint for its files. To check yours, run `shasum -a 256 Orrery-Mac.zip` on a Mac, or `Get-FileHash Orrery-Windows.zip` in PowerShell on Windows.
+Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerprint for its files. To check yours, run `shasum -a 256 Orrery-Mac.dmg` on a Mac, or `Get-FileHash Orrery-Setup.exe` in PowerShell on Windows.
 
 ## First five minutes
 
