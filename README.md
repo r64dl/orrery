@@ -84,7 +84,7 @@ Each [release](https://github.com/r64dl/orrery/releases) lists a SHA-256 fingerp
 <p align="center"><img src="art/travel.webp" width="92%" alt="Time travel on the star map, with a play button, a date and a slider"></p>
 
 **Agents**
-- **Group chat** puts Claude and Codex in one conversation. They see every message, split the work, and share a checklist and pictures of what they made.
+- **Group chat** puts Claude and Codex in one conversation. They see every message, split the work, and share a checklist and pictures of what they made. They keep going until the work is done. Press the clock under the message box to have them go on until you stop them, or for a few turns only. Your daily token limit still pauses them.
 - One agent can use **several vaults** at once.
 - Agents can **watch your videos** and hear what’s said in them.
 - Ask any agent how Orrery works, and it knows every part.
@@ -158,7 +158,7 @@ Then ask an agent *“What’s in my game, and what would you fix first?”* Age
 ## Safety and privacy
 
 - **Your files stay yours.** Notes are Markdown files in a folder you choose. Orrery has no servers of its own.
-- **What leaves your computer.** What you ask, and the notes an agent reads, go to Anthropic if you use Claude or OpenAI if you use Codex. GitHub, Discord, Cloudflare and ElevenLabs are only used if you switch them on. A report you write goes to our private Discord channel, and the form shows what is sent. Orrery also looks on this page for updates a few times a day, which you can turn off.
+- **What leaves your computer.** What you ask, and the notes an agent reads, go to Anthropic if you use Claude or OpenAI if you use Codex. GitHub, Discord, Cloudflare and ElevenLabs are only used if you switch them on. A report you write goes to our private Discord channel, and the form shows what is sent. Orrery also looks on this page for updates about once an hour, which you can turn off.
 - **You decide how much it asks.** Commands that only look around inside your vault never ask. “Always allow” covers one kind of command in one thread, such as “npm test”. **Ask if risky** works by itself and asks before things that look like they delete, publish, change settings or touch keys, but it can’t spot every one. **Run freely** does everything without asking, and only stops if it has a question for you. **Never ask** doesn’t stop for that either. In both, an agent can delete files anywhere on your computer with no warning, so you use them at your own risk. All three are off until you switch them on. Codex is a little different: it can run simple commands that only read, such as listing files, without asking, and those can read files outside your vault.
 - **Undo has limits.** It covers files in your vault, apart from hidden files, key files such as `.env`, and files over 2 MB. It can’t reverse what a command did elsewhere.
 - **An approved command runs with your own permissions.** It isn’t in a sandbox, so read it first.
