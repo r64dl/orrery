@@ -1,0 +1,14 @@
+name: Installer check
+on:
+  push:
+    branches: [claude/installer-check]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: ./check.ps1
