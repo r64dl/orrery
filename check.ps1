@@ -1,5 +1,4 @@
 # Scans the published Orrery installers, and each part of them, with Microsoft Defender.
-param([string]$what)
 $ErrorActionPreference = 'Continue'
 $mp = (Get-ChildItem "$env:ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe" -ea 0 | Sort-Object FullName | Select-Object -Last 1).FullName
 if (-not $mp) { $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" }
@@ -28,39 +27,19 @@ try { [IO.File]::WriteAllText("$w\control.txt", $e) } catch { "$_" }
 Start-Sleep 15
 "RESULT | control file removed by live protection | $(-not (Test-Path "$w\control.txt"))"
 $base = 'https://github.com/r64dl/orrery/releases/download'
-$x = "$w\x.bin"
-if ($what -eq 'p142') { gh release download v1.4.2 -R r64dl/orrery -p Orrery-Setup.exe -O $x }
-elseif ($what -eq 'p130') { curl.exe -sSL -o $x "$base/v1.3.0/Orrery-Setup.exe" }
-else { curl.exe -sSL -o $x "$base/v1.4.1/Orrery-Setup.exe" }
-if ($what -eq 'new141') { [IO.File]::AppendAllText($x, "same file, new fingerprint $(Get-Random)") }
-if ($what -eq 'plain141') {
-  7z x -y "-o$w\a" $x | Out-Null
-  @"
-Unicode true
-SetCompressor /SOLID lzma
-Name Orrery
-OutFile "$w\y.bin"
-RequestExecutionLevel user
-InstallDir "`$LOCALAPPDATA\Programs\Orrery"
-Page directory
-Page instfiles
-Section
-SetOutPath "`$INSTDIR"
-File /r /x `$PLUGINSDIR /x "Remove Orrery.exe" "$w\a\*"
-SectionEnd
-"@ | Set-Content "$w\y.nsi"
-  & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V1 "$w\y.nsi"; $x = "$w\y.bin"
-}
-"RESULT | $what | $((Get-Item $x).Length) | $((Get-FileHash $x).Hash.Substring(0, 12))"
 $d = "$env:USERPROFILE\Downloads"; New-Item -ItemType Directory $d -Force | Out-Null
-$f = "$d\Orrery-Setup.exe"
-Copy-Item $x $f
-if ($what -ne 'p141-nomark') { Set-Content $f -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=$base/Orrery-Setup.exe" }
-Start-Sleep 30
-foreach ($n in 1, 2) { if (Test-Path $f) { Scan "$what scan $n" $f; Start-Sleep 15 } }
-$i = $null; if (Test-Path $f) { try { $i = Start-Process $f '/S' -PassThru; $null = $i.WaitForExit(150000) } catch { "RESULT | blocked on opening | $($_.Exception.Message)" } }
-Start-Sleep 20
-"RESULT | installed | $(Test-Path "$env:LOCALAPPDATA\Programs\Orrery\Orrery.exe") | file still there | $(Test-Path $f)"
+foreach ($v in '1.4.1') {
+  $f = "$d\Orrery-Setup-$v.exe"
+  curl.exe -sSL -o $f "$base/v$v/Orrery-Setup.exe"
+  Set-Content $f -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=$base/v$v/Orrery-Setup.exe" -ea Continue
+  Start-Sleep 30
+  "RESULT | live, $v still there after download | $(Test-Path $f)"
+  Scan "installer $v" $f
+}
+Set-MpPreference -CloudBlockLevel High -ea Continue; Start-Sleep 5
+Scan 'installer 1.4.1, strict cloud level' "$d\Orrery-Setup-1.4.1.exe"
+'DETECTIONS'
 Get-MpThreatDetection | ForEach-Object { "RESULT | found | $($_.ThreatID) | $($_.Resources -join '; ')" }
 Get-MpThreat | ForEach-Object { "RESULT | name | $($_.ThreatName)" }
+Get-WinEvent -LogName 'Microsoft-Windows-Windows Defender/Operational' -MaxEvents 60 -ea 0 | Where-Object Id -in 1006,1116,1117,2050,2051,5007 | Select-Object -First 12 | ForEach-Object { "EVENT $($_.Id) " + ($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(300, ($_.Message -replace '\s+', ' ').Length)) }
 exit 0
