@@ -3,12 +3,20 @@ on:
   push:
     branches: [claude/installer-check]
 permissions:
-  contents: read
+  contents: write # only to read the draft release
 jobs:
   scan:
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        what: [p141, p141-nomark, p142, p130, new141, plain141]
+        again: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
-        run: ./check.ps1
+        run: ./check.ps1 ${{ matrix.what }}
+        env:
+          GH_TOKEN: ${{ github.token }}
