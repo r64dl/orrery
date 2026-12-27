@@ -27,23 +27,51 @@ try { [IO.File]::WriteAllText("$w\control.txt", $e) } catch { "$_" }
 Start-Sleep 15
 "RESULT | control file removed by live protection | $(-not (Test-Path "$w\control.txt"))"
 $base = 'https://github.com/r64dl/orrery/releases/download'
-$d = "$env:USERPROFILE\Downloads"; New-Item -ItemType Directory $d -Force | Out-Null
-foreach ($v in '1.4.1', '1.3.0') {
-  $f = "$d\Orrery-Setup-$v.exe"
-  curl.exe -sSL -o $f "$base/v$v/Orrery-Setup.exe"
-  Set-Content $f -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=$base/v$v/Orrery-Setup.exe" -ea Continue
-  Start-Sleep 30
-  "RESULT | live, $v still there after download | $(Test-Path $f)"
-  Scan "installer $v" $f
+curl.exe -sSL -o "$w\s141.bin" "$base/v1.4.1/Orrery-Setup.exe"
+curl.exe -sSL -o "$w\s130.bin" "$base/v1.3.0/Orrery-Setup.exe"
+curl.exe -sSL -o "$w\z130.zip" "$base/v1.3.0/Orrery-Windows.zip"
+New-Item -ItemType Directory "$w\t" | Out-Null
+function Try-File($name, $src) { $f = "$w\t\$name"; Copy-Item $src $f -ea 0; Start-Sleep 3; Scan $name $f; Start-Sleep 2 }
+# Unpack both versions first, so the parts can be looked at one at a time.
+7z x -y "-o$w\a141" "$w\s141.bin" | Out-Null
+7z x -y "-o$w\a130" "$w\s130.bin" | Out-Null
+foreach ($v in '141', '130') {
+  foreach ($f in 'Orrery.exe', 'Remove Orrery.exe', 'resources\app.asar') { Try-File ("$v-" + ($f -replace '.*\\', '')) "$w\a$v\$f" }
+  Scan "$v unpacked, everything" "$w\a$v"
 }
-Set-MpPreference -CloudBlockLevel High -ea Continue; Start-Sleep 5
-Scan 'installer 1.4.1, strict cloud level' "$d\Orrery-Setup-1.4.1.exe"
-$i = Start-Process "$d\Orrery-Setup-1.4.1.exe" '/S' -PassThru; if (-not $i.WaitForExit(180000)) { 'installer still running' }
-$app = "$env:LOCALAPPDATA\Programs\Orrery\Orrery.exe"
-"RESULT | installed | $(Test-Path $app)"
-if (Test-Path $app) { $r = Start-Process $app -PassThru; Start-Sleep 60; "RESULT | app still running after a minute | $(-not $r.HasExited)"; "RESULT | app file still there | $(Test-Path $app)" }
+# The same app in plainer wrappings.
+$nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress | Out-Null }
+"RESULT | nsis | $(& $nsis /VERSION)"
+function Wrap($name, $dir, $comp) {
+  @"
+Unicode true
+SetCompressor $comp
+Name Orrery
+OutFile "$w\$name.bin"
+RequestExecutionLevel user
+InstallDir "`$LOCALAPPDATA\Programs\Orrery"
+Page directory
+Page instfiles
+Section
+SetOutPath "`$INSTDIR"
+File /r /x `$PLUGINSDIR /x "Remove Orrery.exe" "$dir\*"
+SectionEnd
+"@ | Set-Content "$w\$name.nsi"
+  & $nsis /V1 "$w\$name.nsi"
+  Try-File "$name.exe" "$w\$name.bin"
+}
+Wrap 'plain-141-lzma' "$w\a141" '/SOLID lzma'
+Wrap 'plain-141-zlib' "$w\a141" 'zlib'
+Wrap 'plain-130-lzma' "$w\a130" '/SOLID lzma'
+Copy-Item "$w\a141" "$w\e141" -Recurse; Remove-Item "$w\e141\resources\app.asar"
+Wrap 'plain-141-without-our-app' "$w\e141" '/SOLID lzma'
+7z a -tzip -mx5 "$w\z141.zip" "$w\a141\*" '-x!$PLUGINSDIR' '-x!Remove Orrery.exe' | Out-Null
+Try-File 'plain-141.zip' "$w\z141.zip"
+Try-File 'plain-130.zip' "$w\z130.zip"
+Try-File 'published-130.exe' "$w\s130.bin"
+Try-File 'published-141.exe' "$w\s141.bin"
 'DETECTIONS'
 Get-MpThreatDetection | ForEach-Object { "RESULT | found | $($_.ThreatID) | $($_.Resources -join '; ')" }
 Get-MpThreat | ForEach-Object { "RESULT | name | $($_.ThreatName)" }
-Get-WinEvent -LogName 'Microsoft-Windows-Windows Defender/Operational' -MaxEvents 60 -ea 0 | Where-Object Id -in 1006,1116,1117,2050,2051,5007 | Select-Object -First 12 | ForEach-Object { "EVENT $($_.Id) " + ($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(300, ($_.Message -replace '\s+', ' ').Length)) }
 exit 0
