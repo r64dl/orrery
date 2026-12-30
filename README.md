@@ -1,4 +1,4 @@
-<p align="center"><img src="art/banner.svg" width="100%" alt="Orrery. Your notes as a night sky, with AI agents in orbit."></p>
+<p align="center"><img src="art/banner.svg" width="100%" alt="Orrery. Your notes, with AI agents that get the work done."></p>
 
 <p align="center">
   <a href="https://github.com/r64dl/orrery/releases/latest/download/Orrery-Mac.dmg"><img src="art/mac.svg" width="340" alt="Download for Mac, Apple chips"></a>
