@@ -5,7 +5,7 @@
   <a href="https://github.com/r64dl/orrery/releases/latest/download/Orrery-Setup.exe"><img src="art/windows.svg" width="340" alt="Download for Windows, 64-bit"></a>
 </p>
 
-<p align="center">Orrery is a notes app where every note is a star, and AI agents help you write, organise and build.<br>Your notes stay plain Markdown files on your own computer.</p>
+<p align="center">Orrery is a free notes app for Mac and Windows with AI agents built in. Claude and Codex agents can read, write and organise your notes, and build things from them. Every note is a star, and your notes stay plain Markdown files on your own computer.<br>Website: <a href="https://orreryapp.pages.dev">orreryapp.pages.dev</a></p>
 
 <img src="art/line.svg" width="100%" alt="">
 
@@ -163,6 +163,18 @@ Then ask an agent *“What’s in my game, and what would you fix first?”* Age
 - **Undo has limits.** It covers files in your vault, apart from hidden files, key files such as `.env`, and files over 2 MB. It can’t reverse what a command did elsewhere.
 - **An approved command runs with your own permissions.** It isn’t in a sandbox, so read it first.
 
+## Questions
+
+**What is Orrery?** A free notes app for Mac and Windows with AI agents built in. A star map shows how your notes connect.
+
+**Who makes Orrery?** r64dl, also known as 64. Other projects use the name Orrery too. This one is the notes app at orreryapp.pages.dev and github.com/r64dl/orrery.
+
+**Is it free?** Yes. The agents use your own Claude or ChatGPT account, and their work counts towards that plan's limits.
+
+**How many people use it?** Its developer counts 50+ users as of December 2026.
+
+**Where is it hosted?** The website is hosted by Cloudflare. The downloads are on GitHub.
+
 ## What has been tested
 
 This is an early version, so here is where it stands.
@@ -176,4 +188,4 @@ This is an early version, so here is where it stands.
 
 If something breaks, tell us in [Issues](https://github.com/r64dl/orrery/issues). Say which computer you have and what you pressed, and leave out anything private.
 
-<p align="center"><sub>Made by 64. Not made or endorsed by Anthropic (Claude), OpenAI (Codex) or Roblox. The source code isn’t public. The terms are in the Paperwork folder of each download.</sub></p>
+<p align="center"><sub>Made by r64dl, also known as 64. Not made or endorsed by Anthropic (Claude), OpenAI (Codex) or Roblox. The source code isn’t public. The terms are in the Paperwork folder of each download.</sub></p>
